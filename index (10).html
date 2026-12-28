@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<!-- data-theme="white": white page with blue outlines for everyone.
+     data-theme="auto": follows the visitor's browser (light or dark mode). -->
+<html lang="en" data-theme="white">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kofi Asante, UX design student in Brantford, Ontario. Client-based design, research, innovation and a human-centered approach.">
+  <title>Kofi Asante | UX design portfolio</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231D4ED8'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23FFFFFF'%3EKA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@400;500;600&display=swap">
+
+  <!-- Paints the right background before Tailwind loads, so the page never flashes white -->
+  <style>
+    html { background: #FFFFFF; color-scheme: light; }
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] { background: #0B1020; color-scheme: dark; }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+  <style type="text/tailwindcss">
+    /* ---------- Tailwind theme ----------
+       White pages with blue outlines. The dark: classes switch on when the page
+       is set to data-theme="auto" and the visitor's browser prefers dark mode. */
+    @custom-variant dark {
+      @media (prefers-color-scheme: dark) {
+        &:where([data-theme="auto"] *) { @slot; }
+      }
+    }
+
+    @theme {
+      --color-cobalt: #1D4ED8;  /* light: outlines, headings, buttons */
+      --color-ink:    #0B1B4D;  /* light: main text                   */
+      --color-slate:  #43527F;  /* light: secondary text              */
+      --color-tint:   #EFF4FF;  /* light: hover and quiet fills       */
+      --color-night:  #0B1020;  /* dark: page                         */
+      --color-panel:  #131A2E;  /* dark: raised surface               */
+      --color-edge:   #4F83FF;  /* dark: outlines                     */
+      --color-sky:    #8DB4FF;  /* dark: headings, buttons            */
+      --color-mist:   #C6CFE0;  /* dark: secondary text               */
+
+      --font-display: "Barlow Condensed", Impact, sans-serif;
+      --font-serif:   "Playfair Display", Georgia, serif;
+      --font-body:    "Poppins", system-ui, sans-serif;
+    }
+
+    @layer base {
+      html { @apply scroll-smooth scroll-pt-28 motion-reduce:scroll-auto; }
+      body { @apply bg-white font-body leading-relaxed text-ink antialiased
+                    dark:bg-night dark:text-white; }
+      :focus-visible { @apply rounded-sm outline-3 outline-offset-4 outline-cobalt
+                              dark:outline-sky; }
+      button { @apply cursor-pointer; }
+    }
+
+    @layer components {
+      .section-title { @apply text-cobalt dark:text-white font-display text-6xl leading-none font-extrabold italic md:text-7xl; }
+      .soft          { @apply text-slate dark:text-mist; }
+      .rule          { @apply border-cobalt dark:border-edge; }
+      .surface       { @apply bg-white dark:bg-panel; }
+      .link          { @apply font-medium underline decoration-1 underline-offset-4 hover:decoration-2; }
+      .btn           { @apply inline-flex min-h-12 items-center rounded-full bg-cobalt px-6 py-2 font-medium
+                              text-white hover:bg-ink
+                              dark:bg-sky dark:text-night dark:hover:bg-white; }
+      .btn-quiet     { @apply inline-flex min-h-12 items-center rounded-full border-2 border-cobalt px-6 py-2
+                              font-medium hover:bg-white
+                              dark:border-sky dark:hover:bg-panel; }
+      .card          { @apply border-cobalt dark:border-edge rounded-2xl border-2 p-6; }
+      .card-solid    { @apply rounded-2xl border-2 border-cobalt bg-cobalt p-6 text-white dark:border-sky dark:bg-sky dark:text-night; }
+      .project       { @apply border-cobalt dark:border-edge border-t-2 py-20; }
+
+      /* Cause and effect rows: a table on wide screens, stacked cards on small ones */
+      .chain         { @apply align-top max-lg:mb-5 max-lg:block max-lg:rounded-2xl max-lg:border-2 max-lg:border-cobalt max-lg:p-5 dark:max-lg:border-edge; }
+      .chain th      { @apply border-cobalt dark:border-edge py-6 pr-5 font-display text-3xl leading-none font-extrabold text-cobalt italic max-lg:block max-lg:p-0 lg:border-t-2 dark:text-sky; }
+      .chain td      { @apply border-cobalt dark:border-edge py-6 pr-6 max-lg:block max-lg:p-0 max-lg:pt-4 lg:w-[22%] lg:border-t-2; }
+      .chain b       { @apply mb-1 block text-sm font-medium text-slate dark:text-mist; }
+      .chain .fix    { @apply lg:bg-tint lg:px-5 lg:dark:bg-panel; }
+
+      /* Service blueprint: light above the line of visibility, blue below it */
+      .bp { @apply w-full min-w-[66rem] table-fixed border-separate border-spacing-0 text-left text-sm leading-snug text-ink; }
+      .bp thead td { @apply w-36; }
+      .bp thead th { @apply px-1.5 pt-5 pb-1 text-center font-display text-2xl font-extrabold italic; }
+      .bp tbody th { @apply py-2 pr-2 pl-5 align-middle font-semibold; }
+      .bp tbody th span { @apply block text-xs font-normal; }
+      .bp td { @apply h-px px-1.5 py-2; }
+      .bp tbody td { background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; }
+      .bp td div { @apply flex h-full min-h-14 items-center justify-center rounded-lg px-2.5 py-2 text-center; }
+      .bp-c div { @apply bg-ink text-white; }
+      .bp-f div { @apply border-2 border-cobalt bg-white; }
+      .bp-b { @apply bg-cobalt text-white; }
+      .bp-v, .bp-n { @apply bg-cobalt text-white; }
+      .bp-b div { @apply bg-white text-ink; }
+      .bp .bp-line th { @apply py-1.5 text-xs font-medium whitespace-nowrap; }
+      .bp tr.bp-c td { background-size: 2px 50%; background-position: bottom; }
+      .bp tr:last-child td { background-size: 2px 50%; background-position: top; }
+      .bp tr > :last-child { @apply pr-5; }
+      .bp tbody td:last-child { background-position-x: calc(50% - 7px); }
+      .bp-i > * { @apply border-t-2 border-dashed border-cobalt; }
+      .bp-v > * { @apply border-t-4 border-ink bg-cobalt text-white; }
+      .bp-n > * { @apply border-t-2 border-dashed border-white bg-cobalt text-white; }
+      .bp-loop { @apply min-w-[66rem] bg-cobalt px-5 pt-3 pb-5 text-sm text-white; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-cobalt focus:px-4 focus:py-2 focus:text-white dark:focus:bg-sky dark:focus:text-night">Skip to content</a>
+
+  <header class="sticky top-3 z-40 px-3 md:top-4">
+    <div class="surface rule mx-auto flex max-w-3xl items-center justify-center gap-6 rounded-full border-2 px-3 py-2 sm:justify-between">
+      <a href="#top" class="hidden items-center gap-3 font-semibold sm:flex">
+        <span id="avatar" aria-hidden="true" class="flex size-10 items-center justify-center overflow-hidden rounded-full bg-cobalt text-sm text-white dark:bg-sky dark:text-night">KA</span>
+        Kofi Asante
+      </a>
+      <nav aria-label="Main">
+        <ul class="flex text-[0.8rem] font-medium sm:pr-2 sm:text-sm">
+          <li><a class="block px-2 py-2.5 underline-offset-4 hover:underline md:px-3" href="#work">Work</a></li>
+          <li><a class="block px-2 py-2.5 underline-offset-4 hover:underline md:px-3" href="#documents">Documents</a></li>
+          <li><a class="block px-2 py-2.5 underline-offset-4 hover:underline md:px-3" href="#experience">Experience</a></li>
+          <li><a class="block px-2 py-2.5 underline-offset-4 hover:underline md:px-3" href="#about">About</a></li>
+          <li><a class="block px-2 py-2.5 underline-offset-4 hover:underline md:px-3" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="mx-auto max-w-6xl px-5 md:px-8">
+
+    <!-- ==================== HERO ==================== -->
+    <section id="top" aria-labelledby="name" class="flex min-h-[calc(100svh-5rem)] flex-col justify-center py-16">
+      <p class="soft flex items-center gap-3 text-sm md:text-base">
+        <span aria-hidden="true" class="size-2.5 shrink-0 rounded-full bg-green-700 dark:bg-green-400"></span>
+        <span>Available for internships · Brantford <span id="clock" class="whitespace-nowrap"></span></span>
+      </p>
+      <h1 id="name" class="text-cobalt dark:text-white mt-6 -ml-[0.03em] font-display text-[clamp(5.5rem,21.5vw,17.5rem)] leading-[0.8] font-extrabold tracking-tight italic">Kofi <span class="inline-block">Asante</span></h1>
+      <div class="mt-12 grid items-end gap-8 md:mt-16 md:grid-cols-[1.6fr_1fr]">
+        <p class="max-w-[30ch] font-serif text-[1.7rem] leading-snug italic md:text-4xl md:leading-snug">Client-based design, research, innovation and a <span class="whitespace-nowrap">human-centered</span> approach.</p>
+        <div>
+          <p class="soft max-w-[42ch]">I’m a UX design student at Wilfrid Laurier University. I test how things work with real people, then say what to fix first.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#work" class="btn">See my work</a>
+            <a href="#documents" class="btn-quiet">Read the reports</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORK ==================== -->
+    <section id="work" aria-labelledby="work-title" class="py-16">
+      <h2 id="work-title" class="section-title">Work</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <li><a href="#dollarama" class="card group block h-full hover:bg-tint dark:hover:bg-panel"><span class="block text-xl font-semibold underline-offset-4 group-hover:underline">Dollarama</span><span class="soft mt-1 block">Service design analysis</span></a></li>
+          <li><a href="#best-buy-staples" class="card group block h-full hover:bg-tint dark:hover:bg-panel"><span class="block text-xl font-semibold underline-offset-4 group-hover:underline">Best Buy vs Staples</span><span class="soft mt-1 block">Usability study with 16 students</span></a></li>
+          <li><a href="#metro-auto" class="card group block h-full hover:bg-tint dark:hover:bg-panel"><span class="block text-xl font-semibold underline-offset-4 group-hover:underline">Metro Auto</span><span class="soft mt-1 block">Service blueprint redesign</span></a></li>
+          <li><a href="#study-rooms" class="card group block h-full hover:bg-tint dark:hover:bg-panel"><span class="block text-xl font-semibold underline-offset-4 group-hover:underline">Study room booking</span><span class="soft mt-1 block">Week 8 hands-on data analysis</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ==================== DOLLARAMA ==================== -->
+    <section id="dollarama" aria-labelledby="dollarama-title" class="project">
+        <h2 id="dollarama-title" class="section-title">Dollarama</h2>
+        <p class="mt-5 max-w-[30ch] font-serif text-3xl leading-snug italic md:text-5xl md:leading-[1.15]">We blame the people we can see. The problem usually starts behind them.</p>
+
+        <div class="mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-[7fr_5fr]">
+          <div class="max-w-[60ch] space-y-5 text-lg">
+            <p>I went to my downtown Dollarama on a busy weekday afternoon for three things: garbage bags, multipurpose bleach and juice. I left without the juice.</p>
+            <p>Then I mapped the service to find out why a simple trip felt like hard work. Each problem I ran into led back to a decision made out of the customer’s sight.</p>
+          </div>
+          <dl class="rule grid grid-cols-[auto_1fr] content-start gap-x-8 gap-y-2 border-t pt-6 lg:border-t-0 lg:pt-0">
+            <dt class="soft">Course</dt><dd>UX112, service design</dd>
+            <dt class="soft">Team</dt><dd>Individual work</dd>
+            <dt class="soft">Method</dt><dd>Store visit, stakeholder map, service blueprint</dd>
+            <dt class="soft">Based on</dt><dd>One visit, seen from the customer’s side</dd>
+          </dl>
+        </div>
+
+        <div class="mt-16">
+          <h3 class="text-2xl font-semibold">How the service is built</h3>
+          <div class="mt-6 grid gap-6 md:grid-cols-3">
+            <div class="card">
+              <h4 class="text-lg font-semibold">Frontstage</h4>
+              <p class="soft">What the customer sees</p>
+              <p class="mt-3">Floor staff, cashiers and security, along with the shelves, signs and checkout. This is the only part most shoppers ever deal with.</p>
+            </div>
+            <div class="card">
+              <h4 class="text-lg font-semibold">Backstage</h4>
+              <p class="soft">What staff do out of sight</p>
+              <p class="mt-3">The store manager sets schedules, trains staff and decides when shelves are restocked, within the budget they’re given.</p>
+            </div>
+            <div class="card">
+              <h4 class="text-lg font-semibold">Support</h4>
+              <p class="soft">What everyone depends on</p>
+              <p class="mt-3">Head office decides pricing, staffing budgets and store layout. Suppliers decide when stock arrives. Payment systems keep the checkout moving.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16">
+          <h3 id="chain-title" class="text-2xl font-semibold">How one side affects the other</h3>
+          <p class="soft mt-3 max-w-[62ch]">Each one starts with a decision and ends with what I’d change.</p>
+          <table aria-labelledby="chain-title" class="mt-6 w-full border-separate border-spacing-0 text-left max-lg:block">
+            <tbody class="max-lg:block">
+            <tr class="chain">
+              <th scope="row">Arrival</th>
+              <td><b>Behind the scenes</b>Head office’s layout plan puts merchandise at the entrance and leaves out a store map.</td>
+              <td><b>In the store</b>Carts sit between the entry and the exit. Aisle signs are missing or hard to spot.</td>
+              <td><b>For the customer</b>I had to turn back for a cart, so I went without one and guessed where things were.</td>
+              <td class="fix"><b>What I’d change</b>Baskets in several places near the entrance, a simple map of the sections and an automatic door.</td>
+            </tr>
+            <tr class="chain">
+              <th scope="row">Browsing</th>
+              <td><b>Behind the scenes</b>Labour hours are kept lean, and restocking is scheduled while the store is open.</td>
+              <td><b>In the store</b>Stock carts and boxes fill aisles that are already narrow.</td>
+              <td><b>For the customer</b>I was blocked more than once, took detours and spent longer in the store.</td>
+              <td class="fix"><b>What I’d change</b>Restock before opening and in the last hour. Use baskets instead of large carts during the day.</td>
+            </tr>
+            <tr class="chain">
+              <th scope="row">Checkout</th>
+              <td><b>Behind the scenes</b>Cashiers cover several jobs at once, and there is no system to show which lane is free.</td>
+              <td><b>In the store</b>A free cashier is pulled away, and nothing tells the customer.</td>
+              <td><b>For the customer</b>I walked up to the counter and was left standing, not knowing why.</td>
+              <td class="fix"><b>What I’d change</b>A light at every lane: green for open, red for unavailable.</td>
+            </tr>
+            </tbody>
+          </table>
+          <p class="mt-6 max-w-[70ch]">I also suggested price check machines in the aisles, because unclear shelf labels often mean a surprise at the checkout.</p>
+        </div>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-[7fr_5fr]">
+          <figure class="flex flex-col">
+            <img src="dollarama-entrance.jpg" width="798" height="651" loading="lazy" alt="Inside a Dollarama entrance. Shelves of cleaning products line the left, seasonal stock lines the right, and no map or basket stand is in view." class="rule h-72 w-full rounded-2xl border-2 object-cover md:h-[26rem]">
+            <figcaption class="soft mt-3">The entrance opens onto merchandise. Baskets are over by the checkout.</figcaption>
+          </figure>
+          <figure class="flex flex-col">
+            <img src="dollarama-aisle.jpg" width="472" height="629" loading="lazy" alt="A Dollarama aisle with a cart of stacked cardboard boxes on the left and a ladder on the right, leaving a narrow path between them." class="rule h-72 w-full rounded-2xl border-2 object-cover md:h-[26rem]">
+            <figcaption class="soft mt-3">Boxes and a ladder narrow the aisle during opening hours.</figcaption>
+          </figure>
+        </div>
+
+        <div class="mt-16">
+          <h3 class="text-2xl font-semibold">How we end up seeing each side</h3>
+          <div class="mt-6 grid gap-6 md:grid-cols-2">
+            <div class="card">
+              <h4 class="text-lg font-semibold">Frontstage gets the blame</h4>
+              <p class="mt-3">When a new cashier makes a mistake, we decide he’s slow. When boxes block an aisle, we blame the person stacking them. They are mostly doing what they were trained and told to do.</p>
+            </div>
+            <div class="card-solid">
+              <h4 class="text-lg font-semibold">Backstage goes unnoticed</h4>
+              <p class="mt-3">We don’t see the rushed training, the tight budget or the layout plan built to fit more products. Yet those choices shape almost everything we experience in the store.</p>
+            </div>
+          </div>
+          <p class="mt-8 max-w-[62ch] text-lg">Dollarama did what I expected, which was to be cheap. It missed my real goal, which was to get in and out quickly. Closing that gap takes changes backstage, not harder work from the people at the front.</p>
+        </div>
+
+        <div class="mt-16">
+          <h3 class="text-2xl font-semibold">The service blueprint</h3>
+          <p class="soft mt-3 max-w-[62ch]">Follow a column down to see the work behind each step. The solid line of visibility marks where the customer’s view ends.</p>
+          <div class="mt-6">
+<div class="rule overflow-x-auto rounded-2xl border-2 bg-white" tabindex="0" role="region" aria-label="Service blueprint, scrolls sideways on small screens">
+<table class="bp">
+<caption class="sr-only">Dollarama service blueprint: six steps of a store visit, with what the shopper does, what they see, and the work behind it</caption>
+<thead><tr><td></td><th scope="col">Arrival</th><th scope="col">Browsing</th><th scope="col">Item selection</th><th scope="col">Checkout</th><th scope="col">Payment</th><th scope="col">Departure</th></tr></thead>
+<tbody>
+<tr class="bp-c"><th scope="row">Customer<span>What the shopper does</span></th><td><div>Makes a list before coming to the store</div></td><td><div>Walks the aisles, searching for products and shelf prices</div></td><td><div>Picks up items, checks the price sign, decides to buy</div></td><td><div>Joins the queue and waits for a free cashier</div></td><td><div>Puts items on the counter, taps debit or credit</div></td><td><div>Collects bags, checks the receipt, leaves through a heavy door</div></td></tr>
+<tr class="bp-line bp-i"><th scope="row">Line of interaction</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="bp-f"><th scope="row">Store<span>What the shopper sees</span></th><td><div>Store signage and entrance display</div></td><td><div>Overhead category signs</div></td><td><div>Shelf price signs and product packaging</div></td><td></td><td></td><td><div>Exit signage</div></td></tr>
+<tr class="bp-f"><th scope="row">Staff<span>Face to face</span></th><td></td><td><div>Floor staff restock shelves in view</div></td><td></td><td><div>Cashier greets the shopper, starts the sale, manages the queue</div></td><td><div>Cashier scans items, takes payment, offers a receipt</div></td><td><div>Cashier thanks the shopper</div></td></tr>
+<tr class="bp-f"><th scope="row">Technology<span>Used in view</span></th><td></td><td></td><td></td><td></td><td><div>POS system</div></td><td><div>Security detectors</div></td></tr>
+<tr class="bp-line bp-v"><th scope="row">Line of visibility</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="bp-b"><th scope="row">Backstage<span>What staff do out of view</span></th><td><div>Manager sets the staff schedule and runs opening procedures</div></td><td><div>Floor staff follow the manager’s restocking guide</div></td><td><div>Inventory is counted and low stock is reported</div></td><td><div>Manager monitors queues and transactions</div></td><td><div>POS logs each sale; cash is reconciled at end of day</div></td><td><div>Manager reviews sales after a set number of transactions</div></td></tr>
+<tr class="bp-line bp-n"><th scope="row">Line of internal interaction</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="bp-b"><th scope="row">Support<span>Systems and partners</span></th><td><div>Corporate planogram sets the store layout</div></td><td><div>Distribution centre ships stock on contracted delivery times</div></td><td><div>Supplier inventory syncs and corporate pricing is applied</div></td><td><div>Interac and card network on standby; POS software active</div></td><td><div>Payment processing system</div></td><td><div>Corporate sales data is totalled and reorders go to suppliers</div></td></tr>
+</tbody>
+</table>
+<p class="bp-loop"><strong>The loop that keeps shelves full:</strong> sales data triggers reorders, and those restock the shelves for the next visit.</p>
+</div>
+          </div>
+        </div>
+
+        <div class="mt-16 grid items-center gap-x-16 gap-y-8 lg:grid-cols-[7fr_5fr]">
+          <div class="rule rounded-2xl border-2 bg-white p-2 md:p-6">
+<svg viewBox="125 5 960 925" class="block h-auto w-full" role="img" aria-label="Stakeholder map in three rings around the customer. Frontstage: floor staff, cashier and security, who all deal with the customer. Backstage: the store manager, who works with floor staff and the cashier, and Dollarama corporate, which sets the pricing strategy floor staff follow. Support: suppliers, who provide the inventory floor staff put out, and the Interac and card payment process the cashier uses." font-family="Poppins, system-ui, sans-serif" text-anchor="middle">
+<circle cx="600" cy="490" r="430" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="10 8"/><circle cx="600" cy="490" r="315" fill="#DCE7FF" stroke="#1D4ED8" stroke-width="3"/><circle cx="600" cy="490" r="195" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="5"/>
+<path d="M600 490L600 295" stroke="#1D4ED8" stroke-width="4"/><path d="M600 490L769 588" stroke="#1D4ED8" stroke-width="4"/><path d="M600 490L431 588" stroke="#1D4ED8" stroke-width="4"/><path d="M600 295L873 332" stroke="#1D4ED8" stroke-width="4"/><path d="M769 588L873 332" stroke="#1D4ED8" stroke-width="4"/><path d="M600 295L327 332" stroke="#1D4ED8" stroke-width="4"/><path d="M600 295L600 60" stroke="#1D4ED8" stroke-width="4"/><path d="M769 588L972 705" stroke="#1D4ED8" stroke-width="4"/>
+
+<circle cx="600" cy="490" r="88" fill="#1D4ED8"/><text x="600" y="500" font-size="32" font-weight="600" fill="#FFFFFF">Customer</text>
+<rect x="505" y="262" width="190" height="66" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3"/><text x="600" y="305" font-size="31" font-weight="600" fill="#0B1B4D">Floor staff</text>
+<rect x="689" y="554" width="160" height="66" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3"/><text x="769" y="598" font-size="31" font-weight="600" fill="#0B1B4D">Cashier</text>
+<rect x="346" y="554" width="170" height="66" rx="12" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="3"/><text x="431" y="598" font-size="31" font-weight="600" fill="#0B1B4D">Security</text>
+<rect x="748" y="300" width="250" height="66" rx="12" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3"/><text x="873" y="342" font-size="31" font-weight="600" fill="#FFFFFF">Store manager</text>
+<rect x="209" y="284" width="236" height="96" rx="12" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3"/><text x="327" y="328" font-size="31" font-weight="600" fill="#FFFFFF">Corporate</text><text x="327" y="360" font-size="25" fill="#FFFFFF">Pricing strategy</text>
+<rect x="505" y="12" width="190" height="96" rx="12" fill="#0B1B4D" stroke="#0B1B4D" stroke-width="3"/><text x="600" y="55" font-size="31" font-weight="600" fill="#FFFFFF">Suppliers</text><text x="600" y="87" font-size="25" fill="#FFFFFF">Inventory</text>
+<rect x="874" y="657" width="196" height="96" rx="12" fill="#0B1B4D" stroke="#0B1B4D" stroke-width="3"/><text x="972" y="700" font-size="31" font-weight="600" fill="#FFFFFF">Payment</text><text x="972" y="732" font-size="25" fill="#FFFFFF">Interac, card</text>
+<text x="600" y="664" font-size="28" font-weight="600" fill="#0B1B4D">Frontstage</text><text x="600" y="775" font-size="28" font-weight="600" fill="#0B1B4D">Backstage</text><text x="600" y="890" font-size="28" font-weight="600" fill="#0B1B4D">Support</text>
+</svg>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold">Who makes the visit work</h3>
+            <p class="mt-3 max-w-[48ch] text-lg">On this map, the customer only deals with three roles: floor staff, cashier and security.</p>
+            <p class="soft mt-4 max-w-[52ch]">Behind them, floor staff have the most connections. The store manager, corporate pricing and the suppliers all reach the shopper through the shelves they look after.</p>
+          </div>
+        </div>
+
+        <div class="mt-16 border-t-2 border-dashed border-cobalt pt-8 dark:border-sky">
+          <p class="soft max-w-[62ch]">This comes from one visit and what I could observe as a customer. The causes are my own analysis, not Dollarama’s account.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#documents" data-open="dollarama-service-design.pdf" data-slide="1" class="btn">Read the full report</a>
+            <a href="dollarama-service-design.pdf" download class="btn-quiet">Download report<span class="sr-only">: Dollarama service design, PDF</span></a>
+            <a href="dollarama-service-blueprint.pdf" download class="btn-quiet">Download blueprint<span class="sr-only">: Dollarama, PDF</span></a>
+          </div>
+        </div>
+    </section>
+
+    <!-- ==================== BEST BUY VS STAPLES ==================== -->
+    <section id="best-buy-staples" aria-labelledby="best-buy-staples-title" class="project">
+        <h2 id="best-buy-staples-title" class="section-title">Best Buy vs Staples</h2>
+        <p class="mt-5 max-w-[30ch] font-serif text-3xl leading-snug italic md:text-5xl md:leading-[1.15]">Which store’s website gets a student to the right laptop?</p>
+
+        <div class="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-[5fr_7fr]">
+          <div>
+            <p class="max-w-[56ch] text-lg">We asked 16 Laurier undergraduates to find the cheapest new 16 GB laptop in stock at the Brantford store, starting from the homepage, with no help and a five-minute limit. Eight used Best Buy and eight used Staples.</p>
+            <dl class="rule mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2 border-t pt-6">
+              <dt class="soft">Course</dt><dd>UX215</dd>
+              <dt class="soft">Team</dt><dd>Group of five</dd>
+              <dt class="soft">Method</dt><dd>Timed usability test</dd>
+              <dt class="soft">Measured</dt><dd>Completion, time on task, ease rating</dd>
+            </dl>
+          </div>
+
+          <!-- Chart: mean time on task with 95% intervals. Axis runs 0 to 300 s, so left = seconds / 3 (%). -->
+          <figure class="surface rule rounded-2xl border-2 p-6 md:p-8">
+            <figcaption>
+              <span class="block text-xl font-semibold">Staples was about 92 seconds faster on average</span>
+              <span class="soft mt-1 block text-sm">Average time on task in seconds. The bar shows the 95% interval.</span>
+            </figcaption>
+            <div class="mt-8" role="img" aria-label="Best Buy averaged 221 seconds, with a 95% interval of 171 to 272. Staples averaged 130 seconds, with a 95% interval of 64 to 195.">
+              <div class="space-y-6">
+                <div>
+                  <div class="flex items-baseline justify-between"><span class="font-medium">Best Buy</span><span class="font-display text-4xl font-extrabold italic">221 s</span></div>
+                  <div class="relative mt-2 h-4">
+                    <div class="absolute inset-x-0 top-1/2 border-t border-cobalt dark:border-edge"></div>
+                    <div class="absolute inset-y-0 rounded-full border-2 border-cobalt bg-white dark:border-sky dark:bg-panel" style="left:57%;width:33.67%"></div>
+                    <div class="absolute -inset-y-1 w-1 -translate-x-1/2 rounded bg-cobalt dark:bg-sky" style="left:73.67%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between"><span class="font-medium">Staples</span><span class="font-display text-4xl font-extrabold italic">130 s</span></div>
+                  <div class="relative mt-2 h-4">
+                    <div class="absolute inset-x-0 top-1/2 border-t border-cobalt dark:border-edge"></div>
+                    <div class="absolute inset-y-0 rounded-full bg-cobalt dark:bg-sky" style="left:21.33%;width:43.67%"></div>
+                    <div class="absolute -inset-y-1 w-1.5 -translate-x-1/2 rounded border border-cobalt bg-white dark:border-sky dark:bg-night" style="left:43.33%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="soft mt-4 flex justify-between text-sm tabular-nums"><span>0</span><span>100</span><span>200</span><span>300</span></div>
+            </div>
+            <p class="rule mt-6 border-t pt-5">Completion was 7 of 8 on both sites, and the median ease rating was 5 out of 7 on both. The study does not show a difference on either.</p>
+          </figure>
+        </div>
+
+        <div class="mt-16">
+          <h3 class="text-2xl font-semibold">What we’d fix, in order</h3>
+          <ol class="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-3">
+            <li class="border-t-4 border-cobalt pt-4 dark:border-sky">
+              <p class="font-semibold">1. Make choosing a store easier on Best Buy</p>
+              <p class="soft mt-2">Everyone has to set the Brantford store first, and its store search caused 2 of the 4 problems we wrote down.</p>
+            </li>
+            <li class="rule border-t-4 pt-4">
+              <p class="font-semibold">2. Make search the obvious way in on Staples</p>
+              <p class="soft mt-2">One person browsed categories instead, ran out of time, and was the only Staples failure.</p>
+            </li>
+            <li class="rule border-t-4 pt-4">
+              <p class="font-semibold">3. Rename the “Condition” filter on Staples</p>
+              <p class="soft mt-2">In a pilot session it wasn’t clear that it separates new laptops from refurbished ones.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="mt-16 border-t-2 border-dashed border-cobalt pt-8 dark:border-sky">
+          <div class="grid gap-x-16 gap-y-6 lg:grid-cols-[5fr_7fr]">
+            <div>
+              <h3 class="text-2xl font-semibold">What this study can’t tell you</h3>
+              <p class="soft mt-3 max-w-[48ch]">The time gap could be as small as 16 seconds, and we can’t say the website itself caused it.</p>
+            </div>
+            <ul class="list-disc space-y-3 pl-5 marker:text-slate dark:marker:text-mist">
+              <li>Each site had different people, and they weren’t randomly assigned.</li>
+              <li>We tested Best Buy in October and Staples in November, around Black Friday.</li>
+              <li>Staples has no “sold by” filter. That is one fewer step, which could make it look faster.</li>
+              <li>With eight people per site, only large differences can show up.</li>
+            </ul>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href="#documents" data-open="ux215-best-buy-vs-staples.pdf" data-slide="1" class="btn">Read the report</a>
+            <a href="ux215-best-buy-vs-staples.pdf" download class="btn-quiet">Download PDF<span class="sr-only">: Best Buy vs Staples</span></a>
+          </div>
+        </div>
+    </section>
+
+    <!-- ==================== METRO AUTO ==================== -->
+    <section id="metro-auto" aria-labelledby="metro-auto-title" class="project">
+        <h2 id="metro-auto-title" class="section-title">Metro Auto</h2>
+        <p class="mt-5 max-w-[30ch] font-serif text-3xl leading-snug italic md:text-5xl md:leading-[1.15]">Fixing a car sale that lost the buyer’s trust</p>
+
+        <div class="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-[5fr_7fr]">
+          <div>
+            <p class="max-w-[56ch] text-lg">In this course scenario, Daniel sees a 2026 RAV4 online for $41,300 with a “No Hidden Fees” promise. At the Metro Auto showroom, the price sheet has charges he was never told about. My group mapped the visit as a service blueprint, then redesigned it.</p>
+            <p class="mt-5 max-w-[56ch] text-lg">I worked on the frontstage lane: what staff say and do in front of the customer, and the technology they use with him.</p>
+            <dl class="rule mt-8 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2 border-t pt-6">
+              <dt class="soft">Course</dt><dd>UX112, March 2026</dd>
+              <dt class="soft">Team</dt><dd>Group of five</dd>
+              <dt class="soft">Method</dt><dd>Service blueprint</dd>
+              <dt class="soft">My part</dt><dd>Frontstage lane</dd>
+            </dl>
+          </div>
+
+          <div class="surface rule rounded-2xl border-2 p-6 md:p-8">
+            <table class="w-full text-left max-sm:block">
+              <caption class="mb-4 text-left text-xl font-semibold max-sm:block">What staff do, before and after the redesign</caption>
+              <thead class="max-sm:sr-only">
+                <tr class="rule border-b align-bottom">
+                  <th scope="col" class="soft w-[24%] py-2 pr-4 font-medium">Moment</th>
+                  <th scope="col" class="soft w-[34%] py-2 pr-4 font-medium">Before</th>
+                  <th scope="col" class="py-2 font-semibold">After</th>
+                </tr>
+              </thead>
+              <tbody class="max-sm:block">
+                <tr class="rule border-b align-top max-sm:block max-sm:py-4">
+                  <th scope="row" class="py-4 pr-4 font-semibold max-sm:block max-sm:p-0">Price</th>
+                  <td class="soft py-4 pr-4 max-sm:block max-sm:p-0 max-sm:pt-1"><span class="sm:hidden" aria-hidden="true">Before: </span>Shown on a printed worksheet in the showroom</td>
+                  <td class="py-4 max-sm:block max-sm:p-0 max-sm:pt-1"><span class="sm:hidden" aria-hidden="true">After: </span>Full price online before the visit, then a printed sheet with nothing hidden</td>
+                </tr>
+                <tr class="rule border-b align-top max-sm:block max-sm:py-4">
+                  <th scope="row" class="py-4 pr-4 font-semibold max-sm:block max-sm:p-0">A worrying phone call</th>
+                  <td class="soft py-4 pr-4 max-sm:block max-sm:p-0 max-sm:pt-1"><span class="sm:hidden" aria-hidden="true">Before: </span>The salesperson tries to reassure him</td>
+                  <td class="py-4 max-sm:block max-sm:p-0 max-sm:pt-1"><span class="sm:hidden" aria-hidden="true">After: </span>The salesperson gives verified risk and insurance information</td>
+                </tr>
+                <tr class="rule border-b align-top max-sm:block max-sm:py-4">
+                  <th scope="row" class="py-4 pr-4 font-semibold max-sm:block max-sm:p-0">The manager</th>
+                  <td class="soft py-4 pr-4 max-sm:block max-sm:p-0 max-sm:pt-1"><span class="sm:hidden" aria-hidden="true">Before: </span>Joins with new incentives</td>
+                  <td class="py-4 max-sm:block max-sm:p-0 max-sm:pt-1"><span class="sm:hidden" aria-hidden="true">After: </span>Joins to confirm the options and the price</td>
+                </tr>
+                <tr class="align-top max-sm:block max-sm:pt-4">
+                  <th scope="row" class="pt-4 pr-4 font-semibold max-sm:block max-sm:p-0">Closing</th>
+                  <td class="soft pt-4 pr-4 max-sm:block max-sm:p-0 max-sm:pt-1"><span class="sm:hidden" aria-hidden="true">Before: </span>A new offer, possible upselling, then a final offer from finance</td>
+                  <td class="pt-4 max-sm:block max-sm:p-0 max-sm:pt-1"><span class="sm:hidden" aria-hidden="true">After: </span>Protection packages shown as options, then a summary of what he chose and the total</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-16">
+          <h3 class="text-2xl font-semibold">What we recommended</h3>
+          <ul class="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-3">
+            <li class="rule border-t-4 pt-4">
+              <p class="font-semibold">Show the full price online</p>
+              <p class="soft mt-2">List mandatory fees and optional add-ons before the visit, so trust is there when the sale begins.</p>
+            </li>
+            <li class="rule border-t-4 pt-4">
+              <p class="font-semibold">Give the price talk a structure</p>
+              <p class="soft mt-2">A set way to discuss price feels fairer to the customer and keeps staff consistent.</p>
+            </li>
+            <li class="rule border-t-4 pt-4">
+              <p class="font-semibold">Train staff for worried customers</p>
+              <p class="soft mt-2">People who feel heard are under less pressure, and fewer of them walk away from the purchase.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-16 border-t-2 border-dashed border-cobalt pt-8 dark:border-sky">
+          <div class="grid gap-x-16 gap-y-6 lg:grid-cols-[5fr_7fr]">
+            <div>
+              <h3 class="text-2xl font-semibold">What the first blueprint showed</h3>
+              <p class="soft mt-3 max-w-[48ch]">The trouble started before Daniel arrived, and each step in the showroom made it harder to recover.</p>
+            </div>
+            <ul class="list-disc space-y-3 pl-5 marker:text-slate dark:marker:text-mist">
+              <li>Hidden fees caught him off guard and created mistrust.</li>
+              <li>In a long negotiation, he spent his energy defending himself instead of deciding.</li>
+              <li>The website and the showroom said different things about the price.</li>
+              <li>Slow finance systems added a wait when he was already tired.</li>
+            </ul>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href="#documents" data-open="ux112-metro-auto-service-blueprint.pdf" data-slide="6" class="btn">See the new blueprint</a>
+            <a href="ux112-metro-auto-service-blueprint.pdf" download class="btn-quiet">Download PDF<span class="sr-only">: Metro Auto service blueprint</span></a>
+          </div>
+        </div>
+    </section>
+
+    <!-- ==================== STUDY ROOM BOOKING (WEEK 8) ==================== -->
+    <section id="study-rooms" aria-labelledby="study-rooms-title" class="project">
+        <h2 id="study-rooms-title" class="section-title">Study room booking</h2>
+        <p class="mt-5 max-w-[30ch] font-serif text-3xl leading-snug italic md:text-5xl md:leading-[1.15]">Which site makes it easier to book a study room?</p>
+        <div class="mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-[7fr_5fr]">
+          <div class="max-w-[60ch] space-y-5 text-lg">
+            <p>Two library booking sites, 10 people on each, one task: book a study room. The goal, set before testing, was for at least 80% of people to finish.</p>
+            <p><strong class="font-semibold">My answer:</strong> site B is faster. The data can’t yet say that more people finish on it, or that either site meets the goal.</p>
+          </div>
+          <dl class="rule grid grid-cols-[auto_1fr] content-start gap-x-8 gap-y-2 border-t pt-6 lg:border-t-0 lg:pt-0">
+            <dt class="soft">Course</dt><dd>UX215, week 8 hands-on</dd>
+            <dt class="soft">Data</dt><dd>A made-up practice study, supplied by the course</dd>
+            <dt class="soft">Team</dt><dd>Individual work</dd>
+            <dt class="soft">Method</dt><dd>95% intervals, t-test, two-proportion test</dd>
+          </dl>
+        </div>
+        <div class="mt-12 grid items-start gap-8 lg:grid-cols-2">
+          <figure class="surface rule rounded-2xl border-2 p-6 md:p-8">
+            <figcaption>
+              <span class="block text-xl font-semibold">Site B was faster</span>
+              <span class="soft mt-1 block text-sm">How many seconds site B saved on average. The outline shows the 95% interval.</span>
+            </figcaption>
+            <div class="mt-6" role="img" aria-label="Site B was 43.8 seconds faster on average, with a 95% interval of 5.0 to 82.6 seconds. The interval does not reach zero.">
+              <div class="space-y-7">
+              <div>
+                <div class="flex items-baseline justify-between"><span class="font-medium">Time saved</span><span class="font-display text-4xl font-extrabold italic">44 s</span></div>
+                <div class="relative mt-2 h-4"><div class="absolute inset-x-0 top-1/2 border-t border-cobalt dark:border-edge"></div>
+                  <div class="absolute inset-y-0 rounded-full border-2 border-cobalt bg-white dark:border-sky dark:bg-panel" style="left:20.9%;width:64.6%"></div>
+                  <div class="absolute -inset-y-1 -translate-x-1/2 rounded w-1 bg-cobalt dark:bg-sky" style="left:53.2%"></div>
+                  <div class="absolute -inset-y-2.5 -translate-x-1/2 border-l-2 border-dashed border-ink dark:border-white" style="left:16.67%"></div>
+                </div>
+              </div>
+              </div>
+              <div class="soft relative mt-4 h-6 text-sm tabular-nums"><span class="absolute whitespace-nowrap -translate-x-1/2" style="left:16.67%">0 s (same)</span><span class="absolute whitespace-nowrap -translate-x-1/2" style="left:50%">40 s</span><span class="absolute whitespace-nowrap -translate-x-1/2" style="left:83.33%">80 s</span></div>
+            </div>
+            <p class="rule mt-6 border-t pt-5">Site A averaged 110 seconds and site B averaged 66. The whole bar sits to the right of zero, so a difference is shown (p = 0.029). The real saving could be as small as 5 seconds.</p>
+          </figure>
+          <figure class="surface rule rounded-2xl border-2 p-6 md:p-8">
+            <figcaption>
+              <span class="block text-xl font-semibold">Neither site is sure to hit the target</span>
+              <span class="soft mt-1 block text-sm">Share of people who finished a booking. The outlines show 95% intervals.</span>
+            </figcaption>
+            <div class="mt-6" role="img" aria-label="The target is 80 percent. Site A: 70 percent finished, with a 95% interval of 39 to 90 percent. Site B: 90 percent finished, with a 95% interval of 57 to 100 percent. Both intervals include the target.">
+              <div class="space-y-7">
+              <div>
+                <div class="flex items-baseline justify-between"><span class="font-medium">Site A</span><span class="font-display text-4xl font-extrabold italic">7 of 10</span></div>
+                <div class="relative mt-2 h-4"><div class="absolute inset-x-0 top-1/2 border-t border-cobalt dark:border-edge"></div>
+                  <div class="absolute inset-y-0 rounded-full border-2 border-cobalt bg-white dark:border-sky dark:bg-panel" style="left:39.2%;width:50.5%"></div>
+                  <div class="absolute -inset-y-1 -translate-x-1/2 rounded w-1 bg-cobalt dark:bg-sky" style="left:70%"></div>
+                  <div class="absolute -inset-y-2.5 -translate-x-1/2 border-l-2 border-dashed border-ink dark:border-white" style="left:80%"></div>
+                </div>
+              </div>
+<div>
+                <div class="flex items-baseline justify-between"><span class="font-medium">Site B</span><span class="font-display text-4xl font-extrabold italic">9 of 10</span></div>
+                <div class="relative mt-2 h-4"><div class="absolute inset-x-0 top-1/2 border-t border-cobalt dark:border-edge"></div>
+                  <div class="absolute inset-y-0 rounded-full border-2 border-cobalt bg-white dark:border-sky dark:bg-panel" style="left:57.4%;width:42.6%"></div>
+                  <div class="absolute -inset-y-1 -translate-x-1/2 rounded w-1 bg-cobalt dark:bg-sky" style="left:90%"></div>
+                  <div class="absolute -inset-y-2.5 -translate-x-1/2 border-l-2 border-dashed border-ink dark:border-white" style="left:80%"></div>
+                </div>
+              </div>
+              </div>
+              <div class="soft relative mt-4 h-6 text-sm tabular-nums"><span class="absolute whitespace-nowrap " style="left:0%">0%</span><span class="absolute whitespace-nowrap -translate-x-1/2" style="left:50%">50%</span><span class="absolute whitespace-nowrap -translate-x-1/2" style="left:80%">80% target</span></div>
+            </div>
+            <p class="rule mt-6 border-t pt-5">Site B looks better, but the target line runs through both bars. With 10 people per site, the gap is only two people, which could be chance (p = 0.276).</p>
+          </figure>
+        </div>
+        <div class="mt-16 border-t-2 border-dashed border-cobalt pt-8 dark:border-sky">
+          <div class="grid gap-x-16 gap-y-6 lg:grid-cols-[5fr_7fr]">
+            <div>
+              <h3 class="text-2xl font-semibold">Why I’d be careful with this</h3>
+              <p class="soft mt-3 max-w-[48ch]">The site wasn’t the only thing that changed between the two groups, so the comparison isn’t fair.</p>
+            </div>
+            <ul class="list-disc space-y-3 pl-5 marker:text-slate dark:marker:text-mist">
+              <li>Site A was tested by classmates in October. Site B was tested by one person’s roommates in November.</li>
+              <li>Roommates know the tester, so they may have tried harder or felt more at ease. That could make site B look better than it is.</li>
+              <li>Before choosing a site, I’d test again with more people, in the same weeks, and assign them to a site at random.</li>
+            </ul>
+          </div>
+          <div class="mt-10"><a href="study-room-booking-analysis.xlsx" download class="btn">Download the Excel workbook<span class="sr-only">: study room booking analysis</span></a></div>
+        </div>
+    </section>
+
+    <!-- ==================== DOCUMENTS ==================== -->
+    <section id="documents" aria-labelledby="documents-title" class="py-16">
+      <h2 id="documents-title" class="section-title">Documents</h2>
+      <p class="soft mt-4 max-w-[60ch] text-lg">Every project is here to read or download.</p>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-[20rem_1fr]">
+        <ul id="doc-list" class="grid content-start gap-3 sm:max-lg:grid-cols-2"></ul>
+
+        <div id="reader" role="region" aria-label="Document reader" class="min-w-0">
+          <div id="stage" class="surface rule relative mx-auto flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border">
+            <canvas id="page" role="img" aria-label="" class="block h-full w-full object-contain" hidden></canvas>
+            <p id="reader-message" class="max-w-[44ch] p-6 text-center">Loading the document…</p>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <p id="slide-status" aria-live="polite" class="min-h-7"></p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="prev" class="btn-quiet disabled:cursor-not-allowed disabled:opacity-50">Previous</button>
+              <button type="button" id="next" class="btn-quiet disabled:cursor-not-allowed disabled:opacity-50">Next</button>
+              <a id="full" href="dollarama-service-design.pdf" target="_blank" rel="noopener" class="btn-quiet">Full size<span class="sr-only"> (opens the PDF in a new tab)</span></a>
+              <a id="download" href="dollarama-service-design.pdf" download class="btn">Download PDF</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience" aria-labelledby="experience-title" class="py-16">
+      <h2 id="experience-title" class="section-title">Experience</h2>
+      <div class="mt-10 grid gap-x-16 gap-y-12 md:grid-cols-2">
+        <div>
+          <h3 class="text-2xl font-semibold">Now</h3>
+          <ul class="mt-4">
+            <li class="rule border-t py-4"><p class="font-semibold">Student IT Technician</p><p class="soft">ICT Service Desk, Wilfrid Laurier University</p></li>
+            <li class="rule border-t py-4"><p class="font-semibold">Head of Finance</p><p class="soft">Intercultural Association of Brantford</p></li>
+            <li class="rule border-t py-4"><p class="font-semibold">Ambassador</p><p class="soft">Off-Campus Housing, Laurier Brantford</p></li>
+            <li class="rule border-t py-4"><p class="font-semibold">Events Team Member</p><p class="soft">UXD Association</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold">Earlier</h3>
+          <ul class="mt-4">
+            <li class="rule border-t py-4"><p class="font-semibold">Sponsorship Lead</p><p class="soft">Secured Sobeys, Metro and No Frills as sponsors</p></li>
+            <li class="rule border-t py-4"><p class="font-semibold">Barista and Cashier</p><p class="soft">Mimi’s Bakery</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" aria-labelledby="about-title" class="py-16">
+      <h2 id="about-title" class="section-title">About</h2>
+      <div class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-[7fr_5fr]">
+        <div class="max-w-[60ch] space-y-5 text-lg">
+          <p>I study User Experience Design (human-computer interaction) at Wilfrid Laurier University’s Brantford campus. Learning to do research has taught me how to find business insight, and how to spot where products and designs go wrong.</p>
+          <p>The program also covers web design and development, where I work with HTML and CSS, and UX strategy, which looks at where user experience meets business strategy.</p>
+          <p>Along the way I’ve built both technical and non-technical skills, and I’d like to use them in cross-functional teams across technology and business.</p>
+          <p>Outside class, I help people with technical problems at Laurier’s IT service desk, look after finances for the Intercultural Association of Brantford, and help run events with the UXD Association.</p>
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold">Education and awards</h3>
+          <ul class="mt-4">
+            <li class="rule border-t py-4"><p class="font-semibold">User Experience Design</p><p class="soft">Wilfrid Laurier University, in progress</p></li>
+            <li class="rule border-t py-4"><p class="font-semibold">Duke of Edinburgh Award</p></li>
+            <li class="rule border-t py-4"><p class="font-semibold">Project Manager Job Simulation</p><p class="soft">Siemens on Forage, December 2026. Practical tasks in developing KPIs and managing project dashboards.</p></li>
+            <li class="rule border-t py-4"><p class="font-semibold">TCPS 2 research ethics training</p><p class="soft">Canada’s national guidelines for doing research with people ethically, including how to handle their data.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" aria-labelledby="contact-title" class="pt-16 pb-24">
+      <h2 id="contact-title" class="section-title">Contact</h2>
+      <p class="mt-6 max-w-[30ch] font-serif text-3xl leading-snug italic md:text-4xl md:leading-snug">Hiring for an internship? I’d like to hear about your team.</p>
+      <div id="contact-links" class="mt-8 flex flex-wrap gap-3">
+        <a href="mailto:oluwaa428@gmail.com" class="btn">oluwaa428@gmail.com</a>
+        <a href="https://www.linkedin.com/in/kofi-asante-75b053399" class="btn-quiet">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rule border-t">
+    <div class="soft mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-1 px-5 py-8 text-sm md:px-8">
+      <p>© 2026 Kofi Asante</p>
+      <p>Built with Tailwind CSS and AI assistance</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    /* ============================================================
+       EDIT THIS PART to add a photo or more documents.
+       ============================================================ */
+    const PHOTO = '';   // 'kofi.jpg'  (upload it next to index.html to replace the KA circle)
+
+    // PDFs sit in the same folder as index.html. Slide names are read out by screen readers.
+    const DOCS = [
+      { title: 'Dollarama service design', about: 'Full report, 21 pages', file: 'dollarama-service-design.pdf', unit: 'Page',
+        slides: ['Cover', 'Why Dollarama', 'Arrival and navigation', 'Finding items', 'Checkout', 'Stakeholder map', 'Stakeholder guide',
+                 'Behind the scenes', 'Behind the scenes, continued', 'Service blueprint', 'Pain point 1: arrival', 'Pain point 2: blocked aisles',
+                 'Pain point 3: checkout', 'Improvements 1 and 2', 'Improvements 2 and 3', 'Improvement 4: price checks', 'Reflection',
+                 'Reflection, continued', 'Citations', 'Appendix A: blocked aisle', 'Appendix B: entrance'] },
+      { title: 'Dollarama diagrams', about: 'Blueprint and stakeholder map, 2 pages', file: 'dollarama-service-blueprint.pdf', unit: 'Page',
+        slides: ['Service blueprint of a store visit', 'Stakeholder map'] },
+      { title: 'Best Buy vs Staples', about: 'Usability study, 8 slides', file: 'ux215-best-buy-vs-staples.pdf',
+        slides: ['The answer and the research question', 'How we tested 16 students', 'Completion against the 75% target',
+                 'Time and completion compared', 'The problems we recorded', 'Why the store search failed',
+                 'What to fix first', 'Limits of the study'] },
+      { title: 'Metro Auto', about: 'Service blueprint, 11 slides', file: 'ux112-metro-auto-service-blueprint.pdf',
+        slides: ['Title', 'What went wrong for Daniel', 'Goals of the redesign', 'Original service blueprint', 'Key insights',
+                 'New service blueprint', 'Recommendation 1: full price online', 'Recommendation 2: a structured conversation',
+                 'Recommendation 3: risk and emotional support', 'References', 'Closing slide'] },
+      // Files that aren't PDFs get a download link only
+      { title: 'Study room booking', about: 'Week 8 hands-on, Excel workbook', file: 'study-room-booking-analysis.xlsx' }
+      // Add a resume like this (put a comma after the } above first):
+      // { title: 'Resume', about: 'PDF', file: 'resume.pdf', unit: 'Page', slides: [] }
+    ];
+    /* ============================================================ */
+
+    const $ = id => document.getElementById(id);
+
+    // ---- Photo ----
+    if (PHOTO) {
+      const img = new Image();
+      img.alt = ''; img.className = 'size-full object-cover';
+      img.onload = () => $('avatar').replaceChildren(img);
+      img.src = PHOTO;
+    }
+
+    // ---- Brantford clock ----
+    const tick = () => $('clock').textContent = new Date().toLocaleTimeString('en-CA',
+      { hour: 'numeric', minute: '2-digit', timeZone: 'America/Toronto' });
+    tick(); setInterval(tick, 15000);
+
+    // ---- Document reader ----
+    const canvas = $('page'), message = $('reader-message'), status = $('slide-status');
+    const cache = {};
+    let current = DOCS[0], pdf = null, slide = 1, request = 0;
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    function say(text) {
+      message.textContent = text; message.hidden = false; canvas.hidden = true;
+      status.textContent = ''; $('prev').disabled = $('next').disabled = true;
+    }
+
+    async function openDoc(doc, at = 1) {
+      const mine = ++request;
+      current = doc; pdf = null;
+      document.querySelectorAll('#doc-list button').forEach(b =>
+        b.setAttribute('aria-pressed', b.dataset.file === doc.file));
+      $('download').href = $('full').href = doc.file;
+      $('download').setAttribute('aria-label', 'Download PDF: ' + doc.title);
+      say('Loading the document…');
+      if (!window.pdfjsLib) return say('The reader didn’t load. You can still download the PDF.');
+      try {
+        cache[doc.file] ??= pdfjsLib.getDocument(doc.file).promise;
+        const loaded = await cache[doc.file];
+        if (mine !== request) return;
+        pdf = loaded;
+        await showSlide(at);
+      } catch (err) {
+        delete cache[doc.file];
+        if (mine === request) say('This document isn’t available right now.');
+      }
+    }
+
+    async function showSlide(n) {
+      const mine = ++request;
+      slide = Math.min(Math.max(n, 1), pdf.numPages);
+      const name = current.slides[slide - 1];
+      $('prev').disabled = slide === 1;
+      $('next').disabled = slide === pdf.numPages;
+      const page = await pdf.getPage(slide);
+      const base = page.getViewport({ scale: 1 });
+      const width = $('stage').clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+      const viewport = page.getViewport({ scale: Math.max(width, 1200) / base.width });
+      // Draw off screen first, so fast clicking never shows a half-drawn slide
+      const draft = document.createElement('canvas');
+      draft.width = viewport.width; draft.height = viewport.height;
+      await page.render({ canvasContext: draft.getContext('2d'), viewport }).promise;
+      if (mine !== request) return;
+      const portrait = draft.height > draft.width;
+      $('stage').style.aspectRatio = draft.width + ' / ' + draft.height;
+      $('stage').style.maxWidth = portrait ? '44rem' : '';
+      canvas.width = draft.width; canvas.height = draft.height;
+      canvas.getContext('2d').drawImage(draft, 0, 0);
+      canvas.setAttribute('aria-label', current.title + ', ' + (current.unit || 'Slide').toLowerCase() + ' ' + slide + (name ? ': ' + name : ''));
+      canvas.hidden = false; message.hidden = true;
+      status.textContent = (current.unit || 'Slide') + ' ' + slide + ' of ' + pdf.numPages + (name ? ': ' + name : '');
+    }
+
+    DOCS.forEach(doc => {
+      const readable = doc.file.endsWith('.pdf');
+      const li = document.createElement('li');
+      li.className = 'rule surface flex flex-col overflow-hidden rounded-2xl border-2';
+      const top = document.createElement(readable ? 'button' : 'div');
+      top.className = 'grow px-5 pt-4 pb-2 text-left';
+      const t = document.createElement('span'), about = document.createElement('span');
+      t.className = 'block font-semibold'; t.textContent = doc.title;
+      about.className = 'block text-sm'; about.textContent = doc.about;
+      top.append(t, about);
+      if (readable) {
+        top.type = 'button'; top.dataset.file = doc.file; top.setAttribute('aria-pressed', 'false');
+        top.className += ' hover:bg-tint dark:hover:bg-edge/30 aria-pressed:bg-cobalt aria-pressed:text-white ' +
+          'dark:aria-pressed:bg-sky dark:aria-pressed:text-night';
+        top.addEventListener('click', () => openDoc(doc));
+      }
+      const dl = document.createElement('a');
+      dl.href = doc.file; dl.setAttribute('download', '');
+      dl.className = 'link block px-5 py-3 text-sm';
+      dl.textContent = 'Download ' + (readable ? 'PDF' : 'Excel file');
+      dl.setAttribute('aria-label', dl.textContent + ': ' + doc.title);
+      li.append(top, dl); $('doc-list').append(li);
+    });
+    $('prev').addEventListener('click', () => pdf && showSlide(slide - 1));
+    $('next').addEventListener('click', () => pdf && showSlide(slide + 1));
+    document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', () =>
+      openDoc(DOCS.find(d => d.file === a.dataset.open), +a.dataset.slide)));
+
+    openDoc(DOCS[0]);
+  </script>
+</body>
+</html>
